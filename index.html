@@ -558,7 +558,7 @@ function build(){if(ov)return;ov=document.createElement('div');ov.id='kqa-ov';ov
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen&&!document.querySelector('.kqa[style*="100000"],.kqa[style*="100001"]'))close()})}
 
 function renderTabs(){const t=q('#kqa-tabs');t.hidden=mode==='edit';
- t.innerHTML=[['1','📝 Teks &amp; Kontak'],['2','🪴 Produk &amp; Harga'],['3','💌 Kartu Cerita']].map(([n,l])=>`<button type="button" class="kqa-tab ${tab==+n?'on':''}" data-act="tab" data-t="${n}">${l}</button>`).join('')}
+ t.innerHTML=[['1','📝 Teks &amp; Kontak'],['2','🪴 Produk &amp; Harga'],['3','💌 Kartu Ucapan']].map(([n,l])=>`<button type="button" class="kqa-tab ${tab==+n?'on':''}" data-act="tab" data-t="${n}">${l}</button>`).join('')}
 function renderBody(keep){const b=q('#kqa-body'),st=b.scrollTop;
  b.innerHTML=tab===1?viewText():tab===2?(mode==='edit'?viewProdForm():viewProdList()):(mode==='edit'?viewCardForm():viewCardList());
  b.scrollTop=keep?st:0}
@@ -593,8 +593,8 @@ ${it.map((t,i)=>{const m=[];m.push(rp(priceOf(t)));if(t.hamp)m.push('Hampers');
  <div class="kqa-ra"><button type="button" class="kqa-btn kqa-b2 kqa-sm" data-act="up" data-id="${t.id}" aria-label="Geser ke atas" ${i?'':'disabled'}>⬆</button><button type="button" class="kqa-btn kqa-b2 kqa-sm" data-act="down" data-id="${t.id}" aria-label="Geser ke bawah" ${i<it.length-1?'':'disabled'}>⬇</button>
  <button type="button" class="kqa-btn kqa-b2 kqa-sm" data-act="prod-edit" data-id="${t.id}">✏️ Edit</button><button type="button" class="kqa-btn kqa-outline-danger kqa-sm" data-act="prod-del" data-id="${t.id}">🗑️ Hapus</button></div></div>`}).join('')}
 <button type="button" class="kqa-btn kqa-add" data-act="prod-add">+ Tambah Produk Baru</button></div>
-<div class="kqa-sec"><h3>💰 Harga Standar</h3><p class="kqa-intro">Harga tiap produk diubah lewat tombol ✏️ Edit pada daftar produk di atas. Di sini hanya harga add-on. Ketik angkanya saja, contoh: 10000</p>
- <div class="kqa-g2"><div>${F('Add-on Tatak Kayu (harga standar semua produk)','',NUM('data-k','pr.woodS',D.pr.woodS))}</div><div>${F('Add-on Kartu Ucapan Custom','',NUM('data-k','pr.card',D.pr.card))}</div></div></div>
+<div class="kqa-sec"><h3>💰 Harga Standar</h3><p class="kqa-intro">Harga tiap produk diubah lewat tombol ✏️ Edit pada daftar produk di atas. Di sini hanya harga standar Tatak Kayu (bisa dibedakan per produk lewat ✏️ Edit). Ketik angkanya saja, contoh: 10000</p>
+ <div class="kqa-g2"><div>${F('Add-on Tatak Kayu (harga standar semua produk)','',NUM('data-k','pr.woodS',D.pr.woodS))}</div></div></div>
 <div class="kqa-sec"><h3>📦 Packaging</h3><p class="kqa-intro">Isi harga 0 jika packaging gratis.</p>
  ${D.P.map((p,i)=>`<div class="kqa-card" style="margin-bottom:10px"><b>${esc(p.n)}</b>
  ${F('Nama packaging','',IN('data-k','P.'+i+'.n',p.n))}${F('Harga tambahan','',NUM('data-k','P.'+i+'.p',p.p))}${F('Deskripsi','',TA('data-k','P.'+i+'.d',p.d,2))}</div>`).join('')}</div>`}
@@ -619,15 +619,13 @@ function viewProdForm(){const t=E;return `<div class="kqa-card"><h3>${isNew?'➕
  <span class="kqa-l">Warna latar kartu produk</span>${swRow()}
  <div class="kqa-g2">${F('Ukuran fisik (opsional)','Contoh: T 24,7 · Ø 17,5 cm',IN('data-e','dim',t.dim||''))}${F('Catatan khusus (opsional)','Contoh: Bisa custom nama',IN('data-e','tag',t.tag||''))}</div>
  <div class="kqa-bar"><button type="button" class="kqa-btn kqa-primary" data-act="prod-save">✔ Simpan Produk Ini</button><button type="button" class="kqa-btn kqa-b2" data-act="back">Batal</button></div>
- ${isNew?'<p class="kqa-h" style="margin-top:10px">Teks kartu ceritanya sudah diisi otomatis. Bisa diubah di tab “Kartu Cerita”.</p>':''}</div>`}
+ </div>`}
 
 /* ---------- Tab 3: Kartu Cerita ---------- */
-function viewCardList(){return `<p class="kqa-intro">Setiap produk punya Kartu Cerita (tulisan depan &amp; belakang kartu 3D). Pilih kartu yang ingin diubah, atau buat kartu baru.</p>
-<div class="kqa-sec"><h3>💌 Daftar Kartu (${D.T.length})</h3>
-${D.T.map(t=>`<div class="kqa-row">${thumb(t)}<div class="kqa-rt"><b>${esc(t.n)||'(tanpa nama)'}</b><small>${t.cardOnly?'Kartu saja (tanpa produk)':'Kartu produk'}</small></div>
- <div class="kqa-ra"><button type="button" class="kqa-btn kqa-b2 kqa-sm" data-act="card-edit" data-id="${t.id}">✏️ Edit</button>${t.cardOnly?`<button type="button" class="kqa-btn kqa-outline-danger kqa-sm" data-act="card-del" data-id="${t.id}">🗑️ Hapus</button>`:''}</div></div>`).join('')}
-<button type="button" class="kqa-btn kqa-add" data-act="card-add">+ Tambah Kartu Baru</button>
-<p class="kqa-h" style="margin-top:8px">Kartu produk dihapus lewat tab “Produk &amp; Harga” (ikut produknya).</p></div>`}
+function viewCardList(){const L=D.T.filter(t=>CI[t.id]);return `<p class="kqa-intro">Kartu Cerita memakai desain gambar tetap (depan &amp; belakang). Di sini kamu mengatur harga kartu ucapan yang dibeli pelanggan.</p>
+<div class="kqa-sec"><h3>💰 Harga Kartu Ucapan</h3>${F('Harga per kartu','Ditambahkan ke keranjang saat pelanggan klik “Tambah kartu ucapan”. Ketik angkanya saja, contoh: 8000',NUM('data-k','pr.card',D.pr.card))}</div>
+<div class="kqa-sec"><h3>💌 Desain Kartu Tersedia (${L.length})</h3>${L.map(t=>`<div class="kqa-row">${thumb(t)}<div class="kqa-rt"><b>${esc(t.n)}</b><small>Desain gambar — tidak bisa diubah dari sini</small></div></div>`).join('')}
+<p class="kqa-h" style="margin-top:8px">Ingin mengganti atau menambah desain kartu? Kirim gambar kartunya ke pembuat website.</p></div>`}
 function viewCardForm(){const t=E;return `<div class="kqa-card"><h3>${isNew?'➕ Tambah Kartu Baru':'✏️ Edit Kartu: '+esc(t.n)}</h3>
  <div class="kqa-sec"><h3>📜 Bagian Depan Kartu</h3>
  ${F('Judul kartu',t.cardOnly?'':'Sama dengan nama produk — mengubahnya ikut mengubah nama produk.',IN('data-e','n',t.n))}
@@ -700,7 +698,7 @@ const A={
  'prod-add'(){isNew=true;E=Object.assign({id:uid(),n:'',img:'',sub:'',sz:'SL',price:D.pr.S,wood:'',hamp:1,hero:0,g:SW[2][1],ac:SW[2][2]},newStory());mode='edit';renderTabs();renderBody(false)},
  'prod-edit'(el){isNew=false;E=c2(D.T.find(x=>x.id===el.dataset.id));kqNorm(E);mode='edit';renderTabs();renderBody(false)},
  async 'prod-del'(el){const t=D.T.find(x=>x.id===el.dataset.id);if(D.T.filter(x=>!x.cardOnly).length<=1){toast('Minimal harus ada 1 produk di website.',1);return}
-  const r=await dlg({title:'Hapus produk ini?',msg:`<b>${esc(t.n)}</b> akan dihapus dari daftar (kartu ceritanya ikut terhapus). Baru berlaku setelah kamu klik <b>💾 Simpan Perubahan</b>.`,btns:[{t:'🗑️ Ya, Hapus',v:1,c:'kqa-danger'},{t:'Batal',v:0}]});
+  const r=await dlg({title:'Hapus produk ini?',msg:`<b>${esc(t.n)}</b> akan dihapus dari daftar. Baru berlaku setelah kamu klik <b>💾 Simpan Perubahan</b>.`,btns:[{t:'🗑️ Ya, Hapus',v:1,c:'kqa-danger'},{t:'Batal',v:0}]});
   if(r){D.T=D.T.filter(x=>x.id!==t.id);renderBody(true);status();toast('Produk dihapus. Klik “Simpan Perubahan” untuk menerapkan.')}},
  'prod-save'(){if(!E.n.trim()){toast('Nama produk belum diisi.',1);return}if(!(+E.price>0)){toast('Harga produk belum diisi.',1);return}
   putItem();back();status();toast(isNew?'Produk ditambahkan ke daftar. Klik “Simpan Perubahan” agar tampil di website.':'Produk diperbarui. Klik “Simpan Perubahan” agar tampil di website.')},
